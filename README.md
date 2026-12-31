@@ -20,7 +20,7 @@ Both functions are in one bitstream. SW0 selects the counter or the calculator, 
 
 | Item | Result |
 |---|---|
-| Source | 1 file, 71 lines |
+| Source | 1 file, 72 lines |
 | Logic elements | 1,876 |
 | Registers | 50 |
 | Pins | 100 |
@@ -87,7 +87,9 @@ The VGA screen (640x480) shows 21 s of frequency and inverter current, with mark
 | PWM 4.0 pu | SAT | 58.56 Hz | 14.40 GW | 1.606 pu |
 | PWM 4.0 pu | FB | 59.79 Hz | 0 GW | 1.567 pu |
 
-Only the current reference is limited, so the model current can still go over the limit. With `SAT` the inverter angle slips against the grid about eight times, and three UFLS stages of 4.8 GW each work in this case. With `FB`, the frequency stays above the first UFLS level, so no load is cut. The PWM model gives almost the same frequency, and its peak current is higher. The wide band in the PWM current graphs is the switching ripple inside each graph column.
+Only the current reference is limited, so the model current can still go over the limit. With `SAT` the angle between the inverter and the grid grows by eight full turns, and three UFLS stages of 4.8 GW each work in this case. With `FB`, the frequency stays above the first UFLS level, so no load is cut. The PWM model gives almost the same frequency, and its peak current is higher. The wide band in the PWM current graphs is the switching ripple inside each graph column.
+
+We read these six cases on the board screen with the build that added the PWM model. After we added pause, slow motion and the comparison view, we checked the averaged `SAT` and `FB` cases and the new controls again on the board. The testbenches run parts of all six cases on the final code.
 
 ![Reference model results: frequency, inverter current, inverter power change and load shed](project_two/docs/results_model.png)
 
@@ -102,6 +104,19 @@ Only the current reference is limited, so the model current can still go over th
 
 One model step is 50 clocks. Each block of the model has a fixed clock slot in these 50 clocks, so the long multiply chains are split over several clocks and the whole design still closes timing at 50 MHz.
 
+### Python checks
+
+The versions we used are in `project_two/python/requirements.txt`. The last two commands make the test vectors again in memory and compare them with the files in `sim/vectors`. They should print the hashes `d215e4082a64` and `e437db557e35`.
+
+```
+cd project_two/python
+pip install -r requirements.txt
+python make_vectors_2d.py check
+python make_vectors_5c.py check
+```
+
+`project_two/analysis` has extra studies that run only in Python and C: a map of operating points, a second model written separately in C, other limiter methods, and the case where the inverter is charging. They are not on the FPGA. One result matters for `FB`: it helps when the inverter is discharging and the frequency falls, but it loses synchronism in our test with a load loss while charging. Also, `FB` does not always prevent load shedding. When the current limit drops to 1.0 pu 10 s after the trip, 2 of the 30 points still shed load within 60 s. The README in that folder explains the runs.
+
 ## Project 3: Project 2 split across two boards (planned)
 
 This folder is only a skeleton for now. The plan is to run the controller on one DE2 and the inverter filter and grid on a second DE2. The target is a data exchange over the GPIO header every 1 us. We will start from the averaged model of Project 2 and check the split version bit for bit against a one-board model with the same delay.
@@ -113,6 +128,7 @@ project_one/quartus_project1_counter_calculator_kk/   VHDL, pin and timing files
 project_one/sim/                                      division by zero testbench
 project_two/python/                                   reference model and vector scripts
 project_two/src/, sim/, quartus/                      VHDL, testbenches and vectors, Quartus project
+project_two/analysis/                                 extra studies in Python and C
 project_two/docs/                                     figures for this README
 project_three/quartus/ctrl_board/, plant_board/       one Quartus project per board, no sources yet
 ```

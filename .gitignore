@@ -22,6 +22,10 @@ transcript
 *.wlf
 *.vstf
 
+# Built C model
+project_two/analysis/**/abc_si
+project_two/analysis/**/*.exe
+
 # Python
 __pycache__/
 *.pyc

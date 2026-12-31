@@ -1,0 +1,25 @@
+cond,case,method,f min,UFLS,turns per group
+spec,single P0 0.9,sat,58.565,14.4,8
+spec,single P0 0.9,fb,59.374,0.0,0
+spec,A: P0 0.8 / 1.0,sat,58.563,14.4,9 / 10
+spec,A: P0 0.8 / 1.0,fb,59.373,0.0,0 / 0
+spec,B: SCR 10 / 2.5,sat,58.561,14.4,9 / 8
+spec,B: SCR 10 / 2.5,fb,59.36,0.0,0 / 0
+spec,C: 4 groups,sat,58.572,14.4,9 / 9 / 10 / 10
+spec,C: 4 groups,fb,59.372,0.0,0 / 0 / 0 / 0
+spec,single P0 0.8,sat,58.675,9.6,17
+spec,single P0 0.8,fb,59.67,0.0,0
+spec,D: P0 0.6 / 1.0,sat,58.589,12.8,30 / 34
+spec,D: P0 0.6 / 1.0,fb,59.67,0.0,0 / 0
+held,single P0 0.9,sat,58.565,14.4,8
+held,single P0 0.9,fb,59.796,0.0,0
+held,A: P0 0.8 / 1.0,sat,58.563,14.4,9 / 10
+held,A: P0 0.8 / 1.0,fb,59.777,0.0,0 / 0
+held,B: SCR 10 / 2.5,sat,58.561,14.4,9 / 8
+held,B: SCR 10 / 2.5,fb,59.782,0.0,0 / 0
+held,C: 4 groups,sat,58.572,14.4,9 / 9 / 10 / 10
+held,C: 4 groups,fb,59.779,0.0,0 / 0 / 0 / 0
+held,single P0 0.8,sat,59.81,0.0,0
+held,single P0 0.8,fb,59.81,0.0,0
+held,D: P0 0.6 / 1.0,sat,58.572,14.4,21 / 24
+held,D: P0 0.6 / 1.0,fb,59.779,0.0,0 / 0
