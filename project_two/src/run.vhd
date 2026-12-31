@@ -1,8 +1,8 @@
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 
--- Pause, single steps and slow motion. The model holds at c = 45 of a step while go = 0 (see tick): no
--- block writes there, so it goes on bit for bit the same. Some states already hold part of the next
+-- Pause, single steps and slow motion. The model holds at c = 45 of a step while go = 0 (see tick) and
+-- nothing in it changes there, so it goes on bit for bit the same. Some states already hold part of the next
 -- step (shed and the UFLS stages at c = 12..18), so the displays show the values of the last edge.
 --   SW7 = 1: pause. While paused and not stepping, KEY2 runs until the graph column being collected is
 --   complete (ce marks its last step, so a press in the middle of a column runs only the rest of it),

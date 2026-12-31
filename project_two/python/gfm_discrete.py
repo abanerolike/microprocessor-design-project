@@ -4,7 +4,7 @@ One step k -> k+1. Every right-hand side uses step-k values; the only exception 
   1. control from step-k states -> converter voltage v1; metrics and record row k
   2. LCL, semi-implicit: i1 first, then vc with the new i1, then i2 with the new vc
   3. PI integrators and the inverter angle, forward Euler
-  4. measurement and power filters, exact first-order hold: y += (1 - exp(-wc*Ts)) * (x - y)
+  4. measurement and power filters, exact for an input held over the step (zero-order hold): y += (1 - exp(-wc*Ts)) * (x - y)
   5. grid angle every step with the held frequency; frequency and governor every nslow steps,
      forward Euler with step nslow*Ts, driven by the mean grid power over those steps
   6. every 1024 steps (1.024 ms): UFLS timers, on the frequency at the end of the tick

@@ -2,13 +2,13 @@ LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
 
 -- One model step is 50 clocks of CLOCK_50 (1 us). c is the clock inside the step, so the step
--- schedule can start each operation at a fixed clock. Every state register is written at c = 49.
--- The grid model updates once every 1024 steps, in the step with k mod 1024 = 1023.
--- load sets the step position, so a test can start in the middle of a run.
--- go = 0 holds the step at c = 45, where no model block writes a register (the last one writes at
--- c = 42, all states at the edge that ends c = 49). hl marks the repeated clocks of that c, so the PWM,
--- which counts every clock, runs with en = NOT hl. The model then stops between two step edges and goes
--- on bit for bit the same after go returns: pause, single steps and slow motion all use this.
+-- schedule can start each operation at a fixed clock. The states are written at the edge that ends c = 49.
+-- The grid model updates once every 1024 steps, in the step with k mod 1024 = 1023. Only its UFLS
+-- registers are written earlier in that step, at c = 12 to 18. load sets the start position for a test.
+-- go = 0 holds the step at c = 45. The averaged model writes no register at that clock (its last work
+-- register is written at c = 42). The PWM writes there and counts every clock, so it runs with en = NOT hl;
+-- hl marks the repeated clocks of c = 45. The model then stops inside a step and goes on bit for bit the
+-- same after go returns: pause, single steps and slow motion all use this.
 ENTITY tick IS
 	PORT (clk, load : IN STD_LOGIC;
 		k0   : IN INTEGER RANGE 0 TO 1023;
