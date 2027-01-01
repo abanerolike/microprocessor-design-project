@@ -115,7 +115,7 @@ python make_vectors_2d.py check
 python make_vectors_5c.py check
 ```
 
-`project_two/analysis` has extra studies that run only in Python and C: a map of operating points, a second model written separately in C, other limiter methods, and the case where the inverter is charging. They are not on the FPGA. One result matters for `FB`: it helps when the inverter is discharging and the frequency falls, but it loses synchronism in our test with a load loss while charging. Also, `FB` does not always prevent load shedding. When the current limit drops to 1.0 pu 10 s after the trip, 2 of the 30 points still shed load within 60 s. The README in that folder explains the runs.
+`project_two/analysis` has extra studies that run only in Python and C: a map of operating points, a second model written separately in C, other limiter methods, the case where the inverter is charging, and runs with other gains, load damping, governor reserve and battery limits. They are not on the FPGA. One result matters for `FB`: it helps when the inverter is discharging and the frequency falls, but it loses synchronism in our test with a load loss while charging. Also, `FB` does not always prevent load shedding. When the current limit drops to 1.0 pu 10 s after the trip, 2 of the 30 points still shed load within 60 s, and with half of the load damping (D 1 in place of 2) it is 13 points within 20 s. The README in that folder explains the runs.
 
 ## Project 3: Project 2 split across two boards (planned)
 
